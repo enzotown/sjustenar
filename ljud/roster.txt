@@ -1,0 +1,18 @@
+# Sju stenar — meningarna appen säger. En mening per rad, exakt som i app.js.
+Dra bollen mot tornet och släpp!
+Aj! Tornet föll!
+Nu bygger vi upp det igen!
+Leta efter den största stenen!
+Här är den!
+Den passar inte här. Prova en annan sten.
+Nästan! Dra ända fram till tornet.
+Nästan! Prova igen.
+Ett!
+Två!
+Tre!
+Fyra!
+Fem!
+Sex!
+Sju!
+Sju stenar! Bra byggt!
+Nu får du välta tornet hur många gånger du vill!
