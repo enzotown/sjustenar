@@ -140,7 +140,9 @@ function layout() {
   LAY.hem = tornHem();
 
   const r = Math.max(34, Math.min(W, H) * 0.072);
-  LAY.btn = { x: cx, y: H - botPad - r - 14, r: r };
+  const fsI = Math.max(20, Math.min(W, H) * 0.052);   // startskärmens textstorlek (som i drawIntro)
+  /* "Börja"-lappen under knappen ska få plats på skärmen */
+  LAY.btn = { x: cx, y: Math.min(H - botPad - r - 14, H - 8 - fsI * 1.05 - r * 1.02), r: r };
   LAY.iR = R * 0.60;
   LAY.icy = topPad + availH * 0.24;
   LAY.iBase = LAY.icy + LAY.iR * 0.30;
@@ -148,7 +150,9 @@ function layout() {
   LAY.iSlots = slotGeo(cx, LAY.iBase, LAY.iBaseW);
   LAY.iKx = Math.max(kWidth * 0.55, cx - LAY.iR * 1.02);
   LAY.iKy = LAY.iBase + 8;
-  LAY.titleY = Math.min(H * 0.82, (LAY.iBase + LAY.iR + H) / 2 - LAY.iR * 0.12);
+  LAY.titleY = Math.min(H * 0.82, (LAY.iBase + LAY.iR + H) / 2 - LAY.iR * 0.12,
+                        /* underrubriken slutar ovanför den pulserande knappen */
+                        LAY.btn.y - r * 1.06 - 10 - fsI * 0.36 - fsI * 1.15);
 
   placeraOm();
   if (G.hemT <= 0 && !G.ball.iLuft) { G.ball.x = LAY.hand.x; G.ball.y = LAY.hand.y; }
@@ -367,6 +371,8 @@ function update(dt) {
   G.confetti.forEach(c => {
     c.vy += 60 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.rot += c.vr * dt;
     if (c.y > H + 20) { c.y = -20; c.x = W * (0.1 + Math.random() * 0.8); c.vy = 60 + Math.random() * 90; }
+    /* Skolappars Kotten-knapp sitter i hörnet uppe till vänster: konfettin faller förbi det */
+    if (c.y < 92 && c.x < 92) { c.x = 92; c.vx = Math.abs(c.vx); }
   });
 
   const b = G.ball;
@@ -751,7 +757,10 @@ function drawSpel() {
 
 function drawIgenKnapp() {
   const r = Math.max(32, Math.min(W, H) * 0.058);
-  const cx = Math.max(r + 18, W * 0.10), cy = H - LAY.botPad - r - 14;
+  let cx = Math.max(r + 18, W * 0.10);
+  const cy = H - LAY.botPad - r - 14;
+  /* bollen väntar i Kottens hand: lägg aldrig knappen över den (telefon) – då till höger */
+  if (cx + r * 1.2 > LAY.hand.x - G.ball.r - 8) cx = W - Math.max(r + 18, W * 0.10);
   const pu = 1 + 0.035 * Math.sin(G.t * 6.2);
   ctx.save();
   ctx.shadowColor = 'rgba(20,30,20,0.35)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
