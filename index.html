@@ -29,11 +29,19 @@
     font-size: 12px; color: #fff8ec; text-decoration: none;
     background: rgb(50 56 40 / 55%); border-radius: 8px; padding: 2px 6px; z-index: 3;
   }
+  /* Voice credit (Skolappar's standard): small and muted, bottom right above the Lgr22 link */
+  .rost-kredit {
+    position: fixed; right: 8px; bottom: 26px; opacity: .55;
+    font-size: 11px; color: #fff8ec; text-decoration: none; z-index: 3;
+    background: rgb(50 56 64 / 55%); border-radius: 8px; padding: 2px 6px;
+  }
+  @media (max-width: 600px) { .rost-kredit { font-size: 10px; } }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <a class="lgr22" href="larare.html" aria-label="Lärarsida">Lgr22</a>
+<a class="rost-kredit" href="larare.html#rosten">Röst: OmniVoice · CC BY-NC</a>
 <script src="https://www.skolappar.org/kotten.js" defer></script>
 <script src="kotten.js"></script>
 <script src="sma-ljud.js"></script>
