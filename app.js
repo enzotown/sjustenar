@@ -6,6 +6,10 @@
 'use strict';
 
 const cv = document.getElementById('c');
+// Skolappar's snippet (class mode): a round is one tower – the throw and the rebuild of seven
+// stones; round_done sends the share of those eight steps that were right at the first try
+const report = (name, value) => window.skolappar?.event(name, value);
+let rondForsta = 0;
 const ctx = cv.getContext('2d');
 const DPR = Math.min(window.devicePixelRatio || 1, 2);
 let W = 0, H = 0, LAY = {};
@@ -202,6 +206,8 @@ function nyRunda(idx) {
   G.hemT = 0; G.ball.iLuft = false; G.ball.vx = 0; G.ball.vy = 0;
   nyTorn();
   G.ball.x = LAY.hand.x; G.ball.y = LAY.hand.y;
+  rondForsta = 0;
+  report('round_start');
   meddela('Dra bollen mot tornet och släpp!', 4);
   say('Dra bollen mot tornet och släpp!');
 }
@@ -239,6 +245,7 @@ function siktSlapp(p) {
 function raset() {
   G.fas = 'ras';
   G.rasT = 1.0;
+  if (G.mode === 'spel' && G.misses === 0) rondForsta++;
   G.misses = 0; G.hint = false;
   krasch();
   meddela('Aj! Tornet föll!', 2.2);
@@ -281,6 +288,7 @@ function slappSten(p) {
       s.x = sl.x; s.y = sl.y - sl.t;
       s.rot = (sl.i % 2 ? 0.014 : -0.014);
       G.placed++;
+      if (G.mode === 'spel' && G.felt === 0) rondForsta++;
       G.felt = 0; G.glod = -1;
       G.pop.push({ x: sl.x, y: sl.y, t: 0.42 });
       pling();
@@ -292,6 +300,7 @@ function slappSten(p) {
     }
     knuff();
     G.felt++;
+    if (G.mode === 'spel') report('hint');
     s.x = LAY.cx + s.ox * LAY.R;
     s.y = LAY.baseY + s.oy * LAY.R;
     if (G.felt >= 2) {
@@ -314,6 +323,7 @@ function slappSten(p) {
 
 function tornKlart() {
   G.fas = 'klar';
+  if (G.mode === 'spel') report('round_done', Math.round(100 * rondForsta / (ANTAL + 1)));
   G.stars = Math.min(RUNDOR, G.stars + 1);
   meddela('Sju stenar! Bra byggt!', 3);
   say('Sju stenar! Bra byggt!');
@@ -415,7 +425,7 @@ function update(dt) {
     if (G.grav == null) {
       G.vanta += dt;
       if (G.vanta > 4 && !G.sagt) { G.sagt = true; say('Leta efter den största stenen!'); }
-      if (G.vanta > 13 && G.glod < 0) { G.glod = G.placed; say('Här är den!'); }
+      if (G.vanta > 13 && G.glod < 0) { G.glod = G.placed; say('Här är den!'); if (G.mode === 'spel') report('hint'); }
     }
   }
 
@@ -432,6 +442,7 @@ function domBom() {
   const avst = Math.hypot(mal.x - LAY.hand.x, mal.y - LAY.hand.y);
   const kvar = Math.hypot(b.x - LAY.hand.x, b.y - LAY.hand.y);
   G.misses++;
+  if (G.mode === 'spel') report('hint');
   G.fas = 'kast';
   G.hemT = 0.6;
   if (kvar < avst * 0.45) {
