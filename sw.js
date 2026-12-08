@@ -1,5 +1,5 @@
 /* Sju stenar — offline efter första besöket. */
-const CACHE = 'kotten-sjustenar-v6';
+const CACHE = 'kotten-sjustenar-v7';
 const ASSETS = [
   "index.html", "app.js", "kotten.js", "kotten/hej-utan.svg", "sma-ljud.js", "larare.html",
   "manifest.webmanifest", "icon-180.png",
